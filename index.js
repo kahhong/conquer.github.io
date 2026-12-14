@@ -23,4 +23,4 @@ function analyze_lactate() {
     console.log(data_rows);
 }
 
-init_table(100, 10, 25);
+init_table(document.getElementById("start_power").value, document.getElementById("step_count").value, document.getElementById("power_increment").value);

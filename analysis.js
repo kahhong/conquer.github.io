@@ -338,7 +338,7 @@ function plotLactateResults(powerReadings, lactateReadings, lt1Result, lt2Result
     context.strokeStyle = "#aaa";
     context.fillStyle = "#222";
     context.lineWidth = 1;
-    context.font = "12px sans-serif";
+    context.font = "16px sans-serif";
     context.textAlign = "center";
     context.textBaseline = "top";
 
