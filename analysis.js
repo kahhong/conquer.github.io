@@ -284,6 +284,160 @@ export const modDmaxLactateTwo = mod_dmax_lactate_two;
 window.mod_dmax_lactate_two = mod_dmax_lactate_two;
 window.modDmaxLactateTwo = mod_dmax_lactate_two;
 
+function plotLactateResults(powerReadings, lactateReadings, lt1Result, lt2Result) {
+    const canvas = document.getElementById("lactate_plot");
+    if (!canvas) return;
+
+    const context = canvas.getContext("2d");
+    const width = canvas.width;
+    const height = canvas.height;
+    const margins = { left: 65, right: 20, top: 25, bottom: 50 };
+    const plotWidth = width - margins.left - margins.right;
+    const plotHeight = height - margins.top - margins.bottom;
+
+    const paired = powerReadings
+        .map((power, index) => ({ power, lactate: lactateReadings[index] }))
+        .filter(point => Number.isFinite(point.power) && Number.isFinite(point.lactate))
+        .sort((a, b) => a.power - b.power);
+    if (paired.length === 0) {
+        context.clearRect(0, 0, width, height);
+        return;
+    }
+
+    let minPower = paired[0].power;
+    let maxPower = paired[paired.length - 1].power;
+    let minLactate = Math.min(...paired.map(point => point.lactate));
+    let maxLactate = Math.max(...paired.map(point => point.lactate));
+
+    const resultPoints = [lt1Result, lt2Result]
+        .filter(result => result[0] >= 0 && result[1] >= 0);
+    for (const [lactate, power] of resultPoints) {
+        minPower = Math.min(minPower, power);
+        maxPower = Math.max(maxPower, power);
+        minLactate = Math.min(minLactate, lactate);
+        maxLactate = Math.max(maxLactate, lactate);
+    }
+
+    if (maxPower === minPower) maxPower = minPower + 1;
+    if (maxLactate === minLactate) maxLactate = minLactate + 1;
+
+    const powerPadding = (maxPower - minPower) * 0.05;
+    const lactatePadding = (maxLactate - minLactate) * 0.1;
+    const xMin = minPower - powerPadding;
+    const xMax = maxPower + powerPadding;
+    const yMin = Math.max(0, minLactate - lactatePadding);
+    const yMax = maxLactate + lactatePadding;
+
+    const scaleX = power => margins.left + (power - xMin) / (xMax - xMin) * plotWidth;
+    const scaleY = lactate => margins.top + plotHeight - (lactate - yMin) / (yMax - yMin) * plotHeight;
+
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = "white";
+    context.fillRect(0, 0, width, height);
+
+    context.strokeStyle = "#aaa";
+    context.fillStyle = "#222";
+    context.lineWidth = 1;
+    context.font = "12px sans-serif";
+    context.textAlign = "center";
+    context.textBaseline = "top";
+
+    for (let i = 0; i <= 5; i++) {
+        const power = xMin + (xMax - xMin) * i / 5;
+        const x = scaleX(power);
+        context.beginPath();
+        context.moveTo(x, margins.top);
+        context.lineTo(x, margins.top + plotHeight);
+        context.stroke();
+        context.fillText(power.toFixed(0), x, margins.top + plotHeight + 8);
+    }
+
+    context.textAlign = "right";
+    context.textBaseline = "middle";
+    for (let i = 0; i <= 5; i++) {
+        const lactate = yMin + (yMax - yMin) * i / 5;
+        const y = scaleY(lactate);
+        context.beginPath();
+        context.moveTo(margins.left, y);
+        context.lineTo(margins.left + plotWidth, y);
+        context.stroke();
+        context.fillText(lactate.toFixed(1), margins.left - 8, y);
+    }
+
+    context.strokeStyle = "#333";
+    context.beginPath();
+    context.moveTo(margins.left, margins.top);
+    context.lineTo(margins.left, margins.top + plotHeight);
+    context.lineTo(margins.left + plotWidth, margins.top + plotHeight);
+    context.stroke();
+
+    context.fillStyle = "#222";
+    context.textAlign = "center";
+    context.textBaseline = "top";
+    context.fillText("Power (W)", margins.left + plotWidth / 2, height - 20);
+    context.save();
+    context.translate(16, margins.top + plotHeight / 2);
+    context.rotate(-Math.PI / 2);
+    context.fillText("Lactate (mmol/L)", 0, 0);
+    context.restore();
+
+    context.fillStyle = "#1677ff";
+    context.strokeStyle = "#1677ff";
+    context.lineWidth = 2;
+    for (const point of paired) {
+        context.beginPath();
+        context.arc(scaleX(point.power), scaleY(point.lactate), 4, 0, Math.PI * 2);
+        context.fill();
+    }
+
+    const coefficients = polynomialFit(powerReadings, lactateReadings, 3);
+    if (coefficients) {
+        context.beginPath();
+        const curveStart = minPower;
+        const curveEnd = maxPower;
+        for (let i = 0; i <= 200; i++) {
+            const power = curveStart + (curveEnd - curveStart) * i / 200;
+            const lactate = evaluatePolynomial(coefficients, power);
+            const x = scaleX(power);
+            const y = scaleY(lactate);
+            if (i === 0) context.moveTo(x, y);
+            else context.lineTo(x, y);
+        }
+        context.stroke();
+    }
+
+    const markers = [
+        { name: "LT1", result: lt1Result, color: "#e67e22" },
+        { name: "LT2", result: lt2Result, color: "#8e44ad" }
+    ];
+    let peakIndex = lactateReadings.indexOf(Math.max(...lactateReadings));
+    if (peakIndex >= 0) {
+        markers.push({
+            name: "Peak",
+            result: [lactateReadings[peakIndex], powerReadings[peakIndex]],
+            color: "#c0392b"
+        });
+    }
+
+    for (const marker of markers) {
+        const [lactate, power] = marker.result;
+        if (!Number.isFinite(lactate) || !Number.isFinite(power) || lactate < 0 || power < 0) continue;
+        const x = scaleX(power);
+        const y = scaleY(lactate);
+        context.fillStyle = marker.color;
+        context.beginPath();
+        context.arc(x, y, 6, 0, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = "white";
+        context.lineWidth = 1;
+        context.stroke();
+        context.fillStyle = marker.color;
+        context.textAlign = "left";
+        context.textBaseline = "bottom";
+        context.fillText(marker.name, x + 7, y - 5);
+    }
+}
+
 export function analyze_lactate() {
     const lactateTable = document.getElementById("lactate_table");
     if (!lactateTable) return;
@@ -368,6 +522,8 @@ export function analyze_lactate() {
             ? formatNumber(peakHeartRate)
             : "-";
     }
+
+    plotLactateResults(powerReadings, lactateReadings, lt1Result, lt2Result);
 
     console.log({ lt1: lt1Result, lt2: lt2Result });
     return { lt1: lt1Result, lt2: lt2Result };
