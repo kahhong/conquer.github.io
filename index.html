@@ -1,71 +1,99 @@
 <!DOCTYPE html>
 <head>
-    <link rel="stylesheet" href="styles.css"/>
-    <script src="index.js" defer></script>
-    <script src="analysis.js" type="module" defer></script>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet">
+  <script src="index.js" defer></script>
+  <script src="analysis.js" type="module" defer></script>
 </head>
 
 <body>
-    <form>
-        <label for="start_power">Starting Power (W):</label> 
-        <input type="number" id="start_power" name="start_power" value="100"/><br>
-        <label for="step_count">Number of steps:</label> 
-        <input type="number" id="step_count" name="step_count" value="5"/><br>
-        <label for="power_increment">Power Increment (W):</label> 
-        <input type="number" id="power_increment" name="power_increment" value="20"/><br>
-        <button type="button" onclick="init_table(this.form.start_power.value, this.form.step_count.value, this.form.power_increment.value)">Save</button>
-    </form>
+  <form>
+    <fieldset>
+      <legend>Athlete Details</legend> 
+      <label for="name">Name:</label> 
+      <input type="text" id="name" name="name" placeholder="John Doe"/>
+      <label for="age">Age:</label> 
+      <input type="number" id="age" name="age" placeholder="0"/>
+      <label for="male">Male</label> 
+      <input type="radio" id="male" name="gender" value="male" checked/>
+      <label for="female">Female</label> 
+      <input type="radio" id="female" name="gender" value="female"/>
+      <label for="last_meal">Last Meal:</label> 
+      <input type="text" id="last_meal" name="last_meal" placeholder="Chicken Rice"/>
+      <label for="last_meal_time">Time of Last Meal:</label> 
+      <input type="time" id="last_meal_time" name="last_meal_time"/>
+    </fieldset>
 
-    <div class="analysis-layout">
-        <table id="lactate_table">
-            <thead>
-                <tr>
-                    <th>Power (W)</th>
-                    <th>Lactate (mmol/L)</th>
-                    <th>Heart Rate (BPM)</th>
-                    <th>Cadence (RPM)</th>
-                    <th>RPE (1-10)</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-
-        <div class="analysis-results">
-            <canvas id="lactate_plot" width="600" height="360"
-                aria-label="Power and lactate plot"></canvas>
-
-            <table id="analysis_result_table">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>Power</th>
-                        <th>Lactate</th>
-                        <th>Heart Rate</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr data-result="LT1">
-                        <th scope="row">LT1</th>
-                        <td>-</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr data-result="LT2">
-                        <th scope="row">LT2</th>
-                        <td>-</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                    <tr data-result="Peak">
-                        <th scope="row">Peak</th>
-                        <td>-</td>
-                        <td>-</td>
-                        <td>-</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <fieldset>
+      <legend>Test Details</legend> 
+      <label for="humidity">Humidity (%):</label> 
+      <input type="number" id="humidity" name="humidity" value="50"/>
+      <label for="temperature">Temperature (C):</label> 
+      <input type="number" id="temperature" name="temperature" value="25"/>
+      <label for="start_power">Starting Power (W):</label> 
+      <input type="number" id="start_power" name="start_power" value="100"/>
+      <label for="power_increment">Power Increment (W):</label> 
+      <input type="number" id="power_increment" name="power_increment" value="20"/>
+      <label for="step_count">Number of steps:</label>
+      <input type="number" id="step_count" name="step_count" value="8"/>
+      <button type="button" onclick="init_table(this.form.start_power.value, this.form.step_count.value, this.form.power_increment.value)">Save</button>
+    </fieldset>
+  </form>
+  
+  <div class="analysis-layout">
+    <div class="recording-layout">
+      <table id="lactate_table" class="lactate_table">
+        <thead>
+          <tr>
+            <th>Power (W)</th>
+            <th>Lactate (mmol/L)</th>
+            <th>Heart Rate (BPM)</th>
+            <th>Cadence (RPM)</th>
+            <th>RPE (1-10)</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        </tbody>
+      </table>
+      <button type="button" onclick="analyze_lactate()">Analyze</button>
     </div>
-    <button type="button" onclick="analyze_lactate()">Analyze</button>
+    
+    <div class="analysis-results">
+      <canvas id="lactate_plot" width="1200" height="720"
+      aria-label="Power and lactate plot"></canvas>
+      
+      <table id="analysis_result_table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Power (W)</th>
+            <th>Lactate (mmol/L)</th>
+            <th>Heart Rate (BPM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-result="LT1">
+            <th scope="row">LT1</th>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr data-result="LT2">
+            <th scope="row">LT2</th>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+          <tr data-result="Peak">
+            <th scope="row">Peak</th>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </body>
 </html>
