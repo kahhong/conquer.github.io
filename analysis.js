@@ -291,6 +291,7 @@ export function analyze_lactate() {
     const rows = Array.from(lactateTable.tBodies[0].rows);
     const powerReadings = rows.map(row => Number(row.cells[0]?.textContent.trim()));
     const lactateReadings = rows.map(row => Number(row.cells[1]?.textContent.trim()));
+    const heartRateReadings = rows.map(row => Number(row.cells[2]?.textContent.trim()));
 
     const lactateTestResult = {
         power_readings: powerReadings,
@@ -298,8 +299,78 @@ export function analyze_lactate() {
     };
     const lt1Result = bsln_plus_lactate_one(lactateTestResult);
     const lt2Result = mod_dmax_lactate_two(lactateTestResult);
+
+    const heartRateAtPower = power => {
+        const readings = rows
+            .map((row, index) => ({
+                power: powerReadings[index],
+                heartRate: heartRateReadings[index]
+            }))
+            .filter(reading => Number.isFinite(reading.power) && Number.isFinite(reading.heartRate))
+            .sort((a, b) => a.power - b.power);
+
+        if (readings.length === 0) return null;
+        if (power <= readings[0].power) return readings[0].heartRate;
+        if (power >= readings[readings.length - 1].power) return readings[readings.length - 1].heartRate;
+
+        for (let i = 1; i < readings.length; i++) {
+            const lower = readings[i - 1];
+            const upper = readings[i];
+            if (power <= upper.power) {
+                const fraction = (power - lower.power) / (upper.power - lower.power);
+                return lower.heartRate + fraction * (upper.heartRate - lower.heartRate);
+            }
+        }
+        return null;
+    };
+
+    const formatNumber = value =>
+        Number.isFinite(value) ? Number(value).toFixed(1) : "-";
+
+    const setResultRow = (threshold, result) => {
+        const lactate = result[0];
+        const power = result[1];
+        const row = document.querySelector(`#analysis_result_table [data-result="${threshold}"]`);
+        if (!row) return;
+        row.cells[1].textContent = "-";
+        row.cells[2].textContent = "-";
+        row.cells[3].textContent = "-";
+        if (lactate < 0 || power < 0) return;
+
+        row.cells[1].textContent = formatNumber(power);
+        row.cells[2].textContent = formatNumber(lactate);
+        const heartRate = heartRateAtPower(power);
+        row.cells[3].textContent = heartRate === null ? "-" : formatNumber(heartRate);
+    };
+
+    setResultRow("LT1", lt1Result);
+    setResultRow("LT2", lt2Result);
+
+    let peakIndex = -1;
+    let peakLactate = -Infinity;
+    for (let i = 0; i < lactateReadings.length; i++) {
+        if (Number.isFinite(lactateReadings[i]) && lactateReadings[i] > peakLactate) {
+            peakLactate = lactateReadings[i];
+            peakIndex = i;
+        }
+    }
+    const peakRow = document.querySelector('#analysis_result_table [data-result="Peak"]');
+    if (peakRow) {
+        peakRow.cells[1].textContent = "-";
+        peakRow.cells[2].textContent = "-";
+        peakRow.cells[3].textContent = "-";
+    }
+    if (peakRow && peakIndex >= 0) {
+        peakRow.cells[1].textContent = formatNumber(powerReadings[peakIndex]);
+        peakRow.cells[2].textContent = formatNumber(peakLactate);
+        const peakHeartRate = heartRateReadings[peakIndex];
+        peakRow.cells[3].textContent = Number.isFinite(peakHeartRate)
+            ? formatNumber(peakHeartRate)
+            : "-";
+    }
+
     console.log({ lt1: lt1Result, lt2: lt2Result });
-    return lt1Result;
+    return { lt1: lt1Result, lt2: lt2Result };
 }
 
 window.analyze_lactate = analyze_lactate;

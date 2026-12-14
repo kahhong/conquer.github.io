@@ -16,18 +16,51 @@
         <button type="button" onclick="init_table(this.form.start_power.value, this.form.step_count.value, this.form.power_increment.value)">Save</button>
     </form>
 
-    <table id="lactate_table">
-        <thead>
-            <tr>
-                <th>Power (W)</th>
-                <th>Lactate (mmol/L)</th>
-                <th>Heart Rate (BPM)</th>
-                <th>Cadence (RPM)</th>
-                <th>RPE (1-10)</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+    <div class="analysis-layout">
+        <table id="lactate_table">
+            <thead>
+                <tr>
+                    <th>Power (W)</th>
+                    <th>Lactate (mmol/L)</th>
+                    <th>Heart Rate (BPM)</th>
+                    <th>Cadence (RPM)</th>
+                    <th>RPE (1-10)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <table id="analysis_result_table">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Power</th>
+                    <th>Lactate</th>
+                    <th>Heart Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-result="LT1">
+                    <th scope="row">LT1</th>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr data-result="LT2">
+                    <th scope="row">LT2</th>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+                <tr data-result="Peak">
+                    <th scope="row">Peak</th>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
     <button type="button" onclick="analyze_lactate()">Analyze</button>
 </body>
 </html>

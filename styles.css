@@ -3,3 +3,9 @@ table, th, td {
     border-collapse: collapse;
     padding: 0.25em;
 }
+
+.analysis-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5em;
+}
