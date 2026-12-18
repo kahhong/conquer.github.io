@@ -530,4 +530,3 @@ export function analyze_lactate() {
 }
 
 window.analyze_lactate = analyze_lactate;
-
