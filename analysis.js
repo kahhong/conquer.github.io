@@ -525,7 +525,6 @@ export function analyze_lactate() {
 
     plotLactateResults(powerReadings, lactateReadings, lt1Result, lt2Result);
 
-    console.log({ lt1: lt1Result, lt2: lt2Result });
     return { lt1: lt1Result, lt2: lt2Result };
 }
 

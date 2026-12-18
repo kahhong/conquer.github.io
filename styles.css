@@ -98,3 +98,8 @@ table, th, td {
         width: 100%;
     }
 }
+
+.guide {
+    border: black 1px solid;
+    text-align: center; 
+}

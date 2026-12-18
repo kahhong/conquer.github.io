@@ -1,6 +1,9 @@
+import { start_warmup } from "./guide.js";
+
 const setup_form = document.getElementById("setup-form");
 setup_form.addEventListener("submit", (e) => {
     e.preventDefault();
+    start_warmup(1);
     const setup_config = new FormData(setup_form);
     start_recording(setup_config);
 });
