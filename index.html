@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width" />
   <title>CONQUER</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="validation.css" />
   <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet">
   <script src="index.js" type="module"></script>
   <script src="analysis.js" type="module"></script>
@@ -12,36 +13,36 @@
 
 <body>
   <form id="setup-form">
-    <fieldset>
+    <fieldset id="athlete-details">
       <legend>1. Athlete Details</legend>
       <label for="name">Name:</label>
-      <input type="text" id="name" name="name" placeholder="John Doe" />
+      <input type="text" id="name" name="name" placeholder="John Doe" maxlength="50" />
       <label for="age">Age:</label>
-      <input type="number" id="age" name="age" placeholder="0" />
+      <input type="number" id="age" name="age" placeholder="1" min="1" />
       <label for="male">Male</label>
       <input type="radio" id="male" name="gender" value="male" checked />
       <label for="female">Female</label>
       <input type="radio" id="female" name="gender" value="female" />
-      <label for="last_meal">Last Meal:</label>
-      <input type="text" id="last_meal" name="last_meal" placeholder="Chicken Rice" />
-      <label for="last_meal_time">Time of Last Meal:</label>
-      <input type="time" id="last_meal_time" name="last_meal_time" />
+      <label for="last_meal">Last meal:</label>
+      <input type="text" id="last_meal" name="last_meal" placeholder="Chicken Rice" maxlength="50" />
+      <label for="last_meal_datetime">Date and time of last meal:</label>
+      <input type="datetime-local" id="last_meal_datetime" name="last_meal_datetime" />
     </fieldset>
 
-    <fieldset>
+    <fieldset id="test-details">
       <legend>2. Test Details</legend>
       <label for="humidity">Humidity (%):</label>
-      <input type="number" id="humidity" name="humidity" value="50" />
+      <input type="number" id="humidity" name="humidity" value="50" min="0" max="100" required />
       <label for="temperature">Temperature (C):</label>
-      <input type="number" id="temperature" name="temperature" value="25" />
+      <input type="number" id="temperature" name="temperature" value="25.0" min="0" max="100" step="0.1" required />
       <label for="start_power">Starting Power (W):</label>
-      <input type="number" id="start_power" name="start_power" value="100" />
+      <input type="number" id="start_power" name="start_power" value="100" min="1" required />
       <label for="power_increment">Power Increment (W):</label>
-      <input type="number" id="power_increment" name="power_increment" value="20" />
+      <input type="number" id="power_increment" name="power_increment" value="20" min="1" required />
       <label for="step_count">Number of steps:</label>
-      <input type="number" id="step_count" name="step_count" value="8" />
+      <input type="number" id="step_count" name="step_count" value="6" min="1" />
       <label for="step_interval">Step Interval (min):</label>
-      <input type="number" id="step_interval" name="step_interval" value="3" />
+      <input type="number" id="step_interval" name="step_interval" value="4" min="1" />
     </fieldset>
     <button type="submit" id="start-button">Start</button>
     <button type="button" id="stop-button" hidden>Stop</button>

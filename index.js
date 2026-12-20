@@ -13,6 +13,13 @@ function init() {
     });
 
     stop_button.onclick = stop_recording;
+
+    const last_meal_datetime_input = document.getElementById("last_meal_datetime");
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    const now_formatted_str = now.toISOString().slice(0, 16);
+    last_meal_datetime_input.value = now_formatted_str;
+    last_meal_datetime_input.max = now_formatted_str;
 }
 
 function start_recording(config) {
