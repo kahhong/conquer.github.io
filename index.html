@@ -39,7 +39,8 @@
       <label for="step_interval">Step Interval (min):</label>
       <input type="number" id="step_interval" name="step_interval" value="3"/>
     </fieldset>
-    <button type="submit">Start</button>
+    <button type="submit" id="start-button">Start</button>
+    <button type="button" id="stop-button" hidden>Stop</button>
   </form>
   
   <div class="analysis-layout">
@@ -47,31 +48,29 @@
       <table id="lactate_table" class="lactate_table">
         <thead>
           <tr>
-            <th>Power (W)</th>
-            <th>Lactate (mmol/L)</th>
-            <th>Heart Rate (BPM)</th>
-            <th>Cadence (RPM)</th>
-            <th>RPE (1-10)</th>
+            <th scope="col">Power (W)</th>
+            <th scope="col">Lactate (mmol/L)</th>
+            <th scope="col">Heart Rate (BPM)</th>
+            <th scope="col">Cadence (RPM)</th>
+            <th scope="col">RPE (1-10)</th>
           </tr>
         </thead>
         <tbody>
-          
+          <!-- Dynamically inserted by script. -->
         </tbody>
       </table>
-      <button type="button" id="analyze-button" onclick="analyze_lactate()" disabled autocomplete="off">Analyze</button>
     </div>
     
     <div class="analysis-results">
       <canvas id="lactate_plot" width="1000" height="480"
       aria-label="Power and lactate plot"></canvas>
-      
       <table id="analysis_result_table">
         <thead>
           <tr>
             <th></th>
-            <th>Power (W)</th>
-            <th>Lactate (mmol/L)</th>
-            <th>Heart Rate (BPM)</th>
+            <th scope="col">Power (W)</th>
+            <th scope="col">Lactate (mmol/L)</th>
+            <th scope="col">Heart Rate (BPM)</th>
           </tr>
         </thead>
         <tbody>
