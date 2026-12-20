@@ -1,4 +1,4 @@
-import { reset_guide, start_warmup, on_test_stopped } from "./guide.js";
+import { reset_guide, start_guide, on_test_stopped } from "./guide.js";
 import { analyze_lactate } from "./analysis.js";
 
 const setup_form = document.getElementById("setup-form");
@@ -10,9 +10,9 @@ const lactate_table = document.getElementById("lactate_table");
 function init() {
     setup_form.addEventListener("submit", (e) => {
         e.preventDefault();
-        start_warmup(1);
         const setup_config = new FormData(setup_form);
         start_recording(setup_config);
+        start_guide(setup_config);
     });
 
     stop_button.onclick = stop_recording;
