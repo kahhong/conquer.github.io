@@ -1,6 +1,11 @@
 <!DOCTYPE html>
+
 <head>
-  <link rel="stylesheet" href="styles.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>CONQUER</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="validation.css" />
   <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet">
   <script src="index.js" type="module"></script>
   <script src="analysis.js" type="module"></script>
@@ -12,70 +17,69 @@
   </div>
 
   <form id="setup-form">
-    <fieldset>
-      <legend>1. Athlete Details</legend> 
-      <label for="name">Name:</label> 
-      <input type="text" id="name" name="name" placeholder="John Doe"/>
-      <label for="age">Age:</label> 
-      <input type="number" id="age" name="age" placeholder="0"/>
-      <label for="male">Male</label> 
-      <input type="radio" id="male" name="gender" value="male" checked/>
-      <label for="female">Female</label> 
-      <input type="radio" id="female" name="gender" value="female"/>
-      <label for="last_meal">Last Meal:</label> 
-      <input type="text" id="last_meal" name="last_meal" placeholder="Chicken Rice"/>
-      <label for="last_meal_time">Time of Last Meal:</label> 
-      <input type="time" id="last_meal_time" name="last_meal_time"/>
+    <fieldset id="athlete-details">
+      <legend>1. Athlete Details</legend>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="John Doe" maxlength="50" />
+      <label for="age">Age:</label>
+      <input type="number" id="age" name="age" placeholder="1" min="1" />
+      <label for="male">Male</label>
+      <input type="radio" id="male" name="gender" value="male" checked />
+      <label for="female">Female</label>
+      <input type="radio" id="female" name="gender" value="female" />
+      <label for="last_meal">Last meal:</label>
+      <input type="text" id="last_meal" name="last_meal" placeholder="Chicken Rice" maxlength="50" />
+      <label for="last_meal_datetime">Date and time of last meal:</label>
+      <input type="datetime-local" id="last_meal_datetime" name="last_meal_datetime" />
     </fieldset>
 
-    <fieldset>
-      <legend>2. Test Details</legend> 
-      <label for="humidity">Humidity (%):</label> 
-      <input type="number" id="humidity" name="humidity" value="50"/>
-      <label for="temperature">Temperature (C):</label> 
-      <input type="number" id="temperature" name="temperature" value="25"/>
-      <label for="start_power">Starting Power (W):</label> 
-      <input type="number" id="start_power" name="start_power" value="100"/>
-      <label for="power_increment">Power Increment (W):</label> 
-      <input type="number" id="power_increment" name="power_increment" value="20"/>
+    <fieldset id="test-details">
+      <legend>2. Test Details</legend>
+      <label for="humidity">Humidity (%):</label>
+      <input type="number" id="humidity" name="humidity" value="50" min="0" max="100" required />
+      <label for="temperature">Temperature (C):</label>
+      <input type="number" id="temperature" name="temperature" value="25.0" min="0" max="100" step="0.1" required />
+      <label for="start_power">Starting Power (W):</label>
+      <input type="number" id="start_power" name="start_power" value="100" min="1" required />
+      <label for="power_increment">Power Increment (W):</label>
+      <input type="number" id="power_increment" name="power_increment" value="20" min="1" required />
       <label for="step_count">Number of steps:</label>
-      <input type="number" id="step_count" name="step_count" value="8"/>
+      <input type="number" id="step_count" name="step_count" value="6" min="1" />
       <label for="step_interval">Step Interval (min):</label>
-      <input type="number" id="step_interval" name="step_interval" value="3"/>
+      <input type="number" id="step_interval" name="step_interval" value="4" min="1" />
     </fieldset>
-    <button type="submit">Start</button>
+    <button type="submit" id="start-button">Start</button>
+    <button type="button" id="stop-button" hidden>Stop</button>
+    <button type="reset" id="reset-button" hidden>Reset</button>
   </form>
-  
+
   <div class="analysis-layout">
     <div class="recording-layout">
       <table id="lactate_table" class="lactate_table">
         <thead>
           <tr>
-            <th>Power (W)</th>
-            <th>Lactate (mmol/L)</th>
-            <th>Heart Rate (BPM)</th>
-            <th>Cadence (RPM)</th>
-            <th>RPE (1-10)</th>
+            <th scope="col">Power (W)</th>
+            <th scope="col">Lactate (mmol/L)</th>
+            <th scope="col">Heart Rate (BPM)</th>
+            <th scope="col">Cadence (RPM)</th>
+            <th scope="col">RPE (1-10)</th>
           </tr>
         </thead>
         <tbody>
-          
+          <!-- Dynamically inserted by script. -->
         </tbody>
       </table>
-      <button type="button" id="analyze-button" onclick="analyze_lactate()" disabled autocomplete="off">Analyze</button>
     </div>
-    
+
     <div class="analysis-results">
-      <canvas id="lactate_plot" width="1000" height="480"
-      aria-label="Power and lactate plot"></canvas>
-      
+      <canvas id="lactate_plot" width="1000" height="480" aria-label="Power and lactate plot"></canvas>
       <table id="analysis_result_table">
         <thead>
           <tr>
             <th></th>
-            <th>Power (W)</th>
-            <th>Lactate (mmol/L)</th>
-            <th>Heart Rate (BPM)</th>
+            <th scope="col">Power (W)</th>
+            <th scope="col">Lactate (mmol/L)</th>
+            <th scope="col">Heart Rate (BPM)</th>
           </tr>
         </thead>
         <tbody>
@@ -102,4 +106,5 @@
     </div>
   </div>
 </body>
+
 </html>
