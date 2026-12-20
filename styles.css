@@ -14,16 +14,20 @@ input {
 }
 
 input[type="number"] {
-  width: 8ch;
-  box-sizing: content-box; /* Ensures padding doesn't shrink the 4ch text area */
-  font-variant-numeric: tabular-nums; /* Keeps all digits the exact same width */
+    width: 8ch;
+    box-sizing: content-box;
+    /* Ensures padding doesn't shrink the 4ch text area */
+    font-variant-numeric: tabular-nums;
+    /* Keeps all digits the exact same width */
 }
 
 button {
     padding: 4px 6px;
 }
 
-table, th, td {
+table,
+th,
+td {
     border: 1px solid black;
     border-collapse: collapse;
     padding: 0.5em;
@@ -76,6 +80,7 @@ table, th, td {
 }
 
 @container analysis-layout (max-width: 1100px) {
+
     .recording-layout,
     .analysis-results {
         flex-basis: 100%;
@@ -88,6 +93,7 @@ table, th, td {
 }
 
 @media (max-width: 1100px) {
+
     .recording-layout,
     .analysis-results {
         flex-basis: 100%;

@@ -16,8 +16,8 @@ function init() {
 }
 
 function start_recording(config) {
-    const start_power     = config.get("start_power");
-    const step_count      = config.get("step_count");
+    const start_power = config.get("start_power");
+    const step_count = config.get("step_count");
     const power_increment = config.get("power_increment");
     init_table(start_power, step_count, power_increment);
 
