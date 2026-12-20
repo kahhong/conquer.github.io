@@ -27,10 +27,10 @@ function start_step_test(current_step, start_power, power_increment, step_interv
     return new Promise((resolve) => {
         let remaining_time_seconds = step_interval * 60;
         let current_power = Number(start_power) + Number(current_step * power_increment);
-        guide_h1.innerText = `STEP ${current_step + 1}: (${current_power}W) ${format_time(remaining_time_seconds)}`;
+        guide_h1.innerText = `STEP ${current_step + 1} (${current_power}W): ${format_time(remaining_time_seconds)}`;
         countdown_timer = setInterval(() => {
             remaining_time_seconds--;
-            guide_h1.innerText = `STEP ${current_step + 1}: (${current_power}W) ${format_time(remaining_time_seconds)}`;
+            guide_h1.innerText = `STEP ${current_step + 1} (${current_power}W): ${format_time(remaining_time_seconds)}`;
             if (remaining_time_seconds < 0) {
                 clearInterval(countdown_timer);
                 resolve();
