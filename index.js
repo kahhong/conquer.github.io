@@ -1,4 +1,4 @@
-import { start_warmup } from "./guide.js";
+import { reset_guide, start_warmup, on_test_stopped } from "./guide.js";
 import { analyze_lactate } from "./analysis.js";
 
 const setup_form = document.getElementById("setup-form");
@@ -24,6 +24,7 @@ function init() {
     const now_formatted_str = now.toISOString().slice(0, 16);
     last_meal_datetime_input.value = now_formatted_str;
     last_meal_datetime_input.max = now_formatted_str;
+    reset_guide();
 }
 
 function start_recording(config) {
@@ -40,6 +41,7 @@ function start_recording(config) {
 function stop_recording() {
     disable_editing_lactate_table();
     analyze_lactate();
+    on_test_stopped();
     stop_button.hidden = true;
     reset_button.hidden = false;
 }
@@ -48,6 +50,7 @@ function reset() {
     enable_setup_form();
     init_recording_table(0, 0, 0);  // Clear recording table
     clear_analysis_result();
+    reset_guide();
     reset_button.hidden = true;
     start_button.hidden = false;
 }
